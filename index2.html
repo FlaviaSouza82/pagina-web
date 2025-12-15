@@ -1,0 +1,287 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfólio Interativo — Flávia Araújo</title>
+  <style>
+    :root{
+      --bg:#0f1724;--card:#0b1320;--muted:#9aa4b2;--accent:#7c3aed;--glass: rgba(255,255,255,0.06);
+      --glass-2: rgba(255,255,255,0.03);
+      --accent-2: #06b6d4;
+      --radius: 14px;
+      --ff: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;padding:0;font-family:var(--ff);background:linear-gradient(180deg,var(--bg) 0%, #071028 100%);color:#e6eef6;
+      -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;line-height:1.4;
+    }
+    header{position:fixed;left:0;right:0;top:12px;display:flex;justify-content:space-between;align-items:center;padding:12px 24px;z-index:50}
+    .nav{backdrop-filter: blur(6px);background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:8px 12px;display:flex;gap:12px;align-items:center}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:700}
+    .logo .dot{width:10px;height:10px;background:var(--accent);border-radius:50%}
+    nav a{color:var(--muted);text-decoration:none;font-size:14px;padding:6px 8px;border-radius:8px}
+    nav a.active, nav a:hover{color:#fff;background:var(--glass)}
+    main{padding-top:120px;padding-left:24px;padding-right:24px;max-width:1200px;margin:0 auto}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-bottom:28px}
+    .intro{padding:28px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:var(--radius);box-shadow: 0 6px 18px rgba(2,6,23,0.6)}
+    h1{margin:0 0 8px 0;font-size:34px}
+    p.lead{color:var(--muted);margin:0 0 18px}
+    .cta{display:flex;gap:10px}
+    .btn{background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:10px 14px;border-radius:12px;color:white;border:0;cursor:pointer;font-weight:600}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:10px 12px;border-radius:12px}
+
+    /* CARD */
+    .card{background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.02));padding:18px;border-radius:16px}
+    .profile{display:flex;gap:14px;align-items:center}
+    .avatar{width:84px;height:84px;border-radius:16px;background:linear-gradient(180deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:32px}
+    .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .chip{background:var(--glass-2);padding:8px 10px;border-radius:10px;font-size:13px;color:var(--muted)}
+
+    /* PROJECTS */
+    .controls{display:flex;gap:8px;align-items:center;margin:16px 0}
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+    .project{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:12px;cursor:pointer;transition:transform .18s ease, box-shadow .18s ease}
+    .project:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(2,6,23,0.6)}
+    .project h3{margin:4px 0 0 0;font-size:16px}
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+
+    /* MODAL */
+    .modal-backdrop{position:fixed;inset:0;background:linear-gradient(90deg,rgba(2,6,23,0.6),rgba(2,6,23,0.4));display:none;align-items:center;justify-content:center;padding:24px}
+    .modal{max-width:900px;width:100%;background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.02));padding:18px;border-radius:16px}
+
+    /* CONTACT */
+    .contact{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    form input, form textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .form-row{display:flex;gap:8px}
+
+    footer{text-align:center;color:var(--muted);margin:36px 0}
+
+    /* small screens */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr;}
+      .contact{grid-template-columns:1fr}
+      header{padding:8px 12px;top:8px}
+    }
+
+    /* tiny helpers */
+    .hidden{display:none}
+    .flex{display:flex}
+    .center{align-items:center;justify-content:center}
+
+    /* floating quick actions */
+    .floating{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px}
+    .fab{width:52px;height:52px;border-radius:12px;background:linear-gradient(180deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;border:0;cursor:pointer}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo"><span class="dot" aria-hidden></span> <span>Flávia Araújo</span></div>
+      <nav>
+        <a href="#sobre" class="active">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+    <div class="nav">
+      <button id="themeBtn" class="ghost" title="Alternar tema">Modo</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="intro card" id="sobre">
+        <div class="profile">
+          <div class="avatar">FA</div>
+          <div>
+            <h1>Olá — eu sou <span id="name">Flávia Araújo</span></h1>
+            
+            <p class="lead">Estou em transição de carreira para a programação e desenvolvendo minhas habilidades em tecnologias web para atuar como desenvolvedora.</p>
+            <div class="cta">
+              <button class="btn" id="viewWork">Ver projetos</button>
+              <button class="ghost" id="downloadCv">Baixar CV</button>
+            </div>
+      <aside class="card">
+        <h3>Resumo rápido</h3>
+        <p class="lead" style="margin-top:6px">Especializado em front-end e animações.</p>
+        <hr class="divider">
+        <div class="info-stack">
+          <div><strong>Local:</strong> Brasil</div>
+          <div><strong>contato:</strong> (19)9 9657-2271</div>
+          <div><strong>E-mail:</strong> fa099505719@gmail.com</div>
+        </div>
+      </aside>
+        <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:12px 0">
+        <div style="display:flex;gap:8px;flex-direction:column"></div>
+    <section id="projetos">
+      <div class="section-header">
+        <h2>Projetos</h2>
+        </div>
+      </aside>
+    </section>
+
+    <section id="projetos">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2>Projetos</h2>
+        <div class="controls">
+          <select id="filter">
+            <option value="all">Todos</option>
+            <option value="web">Web</option>
+            <option value="ui">Design UI</option>
+            <option value="game">MiniApp</option>
+          </select>
+          <input id="search" placeholder="Pesquisar projetos..." >
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <!-- projetos injetados por JS -->
+      </div>
+    </section>
+
+    <section id="contato" style="margin-top:28px">
+      <h2>Contato</h2>
+      <div class="contact card">
+        <form id="contactForm" onsubmit="return false">
+          <div class="form-row">
+            <input id="nome" placeholder="Seu nome" required />
+            <input id="email" placeholder="Seu e‑mail" type="email" required />
+          </div>
+          <textarea id="mensagem" rows="6" placeholder="Sua mensagem" required></textarea>
+          <div style="display:flex;gap:10px;margin-top:8px">
+            <button class="btn" id="sendBtn">Enviar</button>
+            <button class="ghost" id="clearBtn" type="button">Limpar</button>
+          </div>
+        </form>
+
+        <div>
+          <h3>Redes</h3>
+          <p class="lead">LinkedIn • GitHub • Behance</p>
+          <div style="margin-top:12px">Ou use o botão flutuante para falar pelo WhatsApp.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>© <span id="year"></span> Flávia Araújo — Portfólio Interativo</footer>
+  </main>
+
+  <div class="modal-backdrop" id="modal">
+    <div class="modal card" role="dialog" aria-modal="true">
+      <button id="closeModal" class="ghost" style="float:right">Fechar</button>
+      <h3 id="modalTitle">Título do projeto</h3>
+      <p id="modalDesc">Descrição do projeto...</p>
+      <div id="modalLinks"></div>
+    </div>
+  </div>
+
+  <div class="floating">
+    <button class="fab" id="whats">💬</button>
+    <button class="fab" id="top">↑</button>
+  </div>
+
+  <script>
+    // dados de exemplo — substitua pelos seus projetos
+    const projects = [
+      {id:1,title:'Site Portfólio Pessoal',tags:['web','ui'],desc:'Portfólio moderno desenvolvido com HTML, CSS e JavaScript, incluindo tema escuro, animações e responsividade.',links:{live:'https://seudominio.com/portfolio',code:'https://github.com/seurepo/portfolio'}},
+      {id:2,title:'Sistema To‑Do List',tags:['web'],desc:'Aplicação completa para gerenciamento de tarefas com salvamento local, filtros e interface minimalista.',links:{live:'https://seudominio.com/todolist',code:'https://github.com/seurepo/todolist'}},
+      {id:3,title:'Dashboard Financeiro',tags:['web'],desc:'Dashboard interativo com gráficos e cards dinâmicos usando Chart.js e dados mockados.',links:{live:'https://seudominio.com/finance',code:'https://github.com/seurepo/finance-dashboard'}},
+      {id:4,title:'Clone Netflix',tags:['web'],desc:'Clone da interface da Netflix com carrosséis animados e consumo de API TheMovieDB.',links:{live:'https://seudominio.com/netflix-clone',code:'https://github.com/seurepo/netflix-clone'}},
+      {id:5,title:'Aplicativo de Receitas',tags:['ui'],desc:'Design completo de um app de receitas com telas, fluxos e protótipo navegável desenvolvido no Figma.',links:{live:'https://figma.com/suapasta/receitas',code:'#'}}
+    ];
+
+    const grid = document.getElementById('projectsGrid');
+    const filter = document.getElementById('filter');
+    const search = document.getElementById('search');
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalLinks = document.getElementById('modalLinks');
+
+    function renderProjects(list){
+      grid.innerHTML='';
+      list.forEach(p=>{
+        const el = document.createElement('div'); el.className='project';
+        el.innerHTML = `<div style="height:140px;border-radius:10px;background:linear-gradient(180deg, rgba(124,58,237,0.12), rgba(6,182,212,0.06));display:flex;align-items:center;justify-content:center;font-weight:700">📁 ${p.title}</div><h3>${p.title}</h3><p style=\"color:var(--muted);font-size:13px;margin:6px 0 0 0\">${p.desc}</p><div class=\"tags\">${p.tags.map(t=>`<span class=\"chip\">${t}</span>`).join('')}</div>`;
+        el.addEventListener('click',()=>openProject(p));
+        grid.appendChild(el);
+      })
+    }
+
+    function openProject(p){
+      modalTitle.textContent = p.title;
+      modalDesc.textContent = p.desc;
+      modalLinks.innerHTML = `<div style='margin-top:12px'><a href='${p.links.live}' class='btn' target='_blank'>Ver ao vivo</a> <a href='${p.links.code}' class='ghost' target='_blank'>Ver código</a></div>`;
+      modal.style.display='flex';
+    }
+
+    document.getElementById('closeModal').addEventListener('click',()=>modal.style.display='none');
+    modal.addEventListener('click',e=>{ if(e.target===modal) modal.style.display='none' });
+
+    // filtros e busca
+    function applyFilters(){
+      const q = search.value.trim().toLowerCase();
+      const f = filter.value;
+      const filtered = projects.filter(p=>{
+        const matchesTag = f==='all' ? true : p.tags.includes(f);
+        const matchesQuery = q==='' ? true : (p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.tags.join(' ').includes(q));
+        return matchesTag && matchesQuery;
+      });
+      renderProjects(filtered);
+    }
+    filter.addEventListener('change',applyFilters);
+    search.addEventListener('input',applyFilters);
+
+    // botões de hero
+    document.getElementById('viewWork').addEventListener('click',()=>{location.hash='projetos';document.getElementById('search').focus()});
+    document.getElementById('downloadCv').addEventListener('click',()=>{
+      const blob = new Blob(['Nome\nResumo rápido\nExperiências...'],{type:'text/plain'});
+      const a = document.createElement('a');a.href=URL.createObjectURL(blob);a.download='CV-Seu-Nome.txt';a.click();
+    });
+
+    // formulário — validação simples e simulação de envio
+    const contactForm = document.getElementById('contactForm');
+    document.getElementById('sendBtn').addEventListener('click',()=>{
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('mensagem').value.trim();
+      if(!nome||!email||!msg){alert('Preencha todos os campos.');return}
+      // simula envio
+      alert('Mensagem enviada — vou responder em breve! (simulação)');
+      contactForm.reset();
+    });
+    document.getElementById('clearBtn').addEventListener('click',()=>contactForm.reset());
+
+    // floating actions
+    document.getElementById('whats').addEventListener('click',()=>{
+      window.open('https://wa.me/5511999999999?text=Ol%C3%A1%2C%20vi%20seu%20portf%C3%B3lio','_blank');
+    });
+    document.getElementById('top').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+    // theme toggle (simples)
+    const themeBtn = document.getElementById('themeBtn');
+    let dark = true;
+    themeBtn.addEventListener('click',()=>{
+      dark = !dark; if(!dark){document.body.style.background = 'linear-gradient(180deg,#f7f9fc,#e9eef7)';document.body.style.color='#0b1220';}else{document.body.style.background = 'linear-gradient(180deg,var(--bg), #071028)';document.body.style.color='';}
+    });
+
+    // small niceties
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // animação de digitação no nome
+    (function typeName(){
+      const el = document.getElementById('name'); const full = 'Flávia Araújo'; let i=0; el.textContent='';
+      const t = setInterval(()=>{ el.textContent += full[i++]; if(i>=full.length) clearInterval(t)},90);
+    })();
+
+    // render inicial
+    renderProjects(projects);
+    applyFilters();
+  </script>
+</body>
+</html>
